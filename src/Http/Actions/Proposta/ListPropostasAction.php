@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Actions\Proposta;
+
+use App\Application\Services\PropostaService;
+use App\Http\Responses\JsonResponse;
+use Psr\Http\Message\ResponseInterface as Response;
+use Psr\Http\Message\ServerRequestInterface as Request;
+
+final class ListPropostasAction
+{
+    public function __construct(private readonly PropostaService $propostaService)
+    {
+    }
+
+    public function __invoke(Request $request, Response $response): Response
+    {
+        $result = $this->propostaService->search($request->getQueryParams());
+
+        return JsonResponse::success($response, $result);
+    }
+}
