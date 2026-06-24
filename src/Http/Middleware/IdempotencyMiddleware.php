@@ -62,6 +62,7 @@ final class IdempotencyMiddleware
                 $response->getStatusCode(),
                 $responseBody
             );
+            $response->getBody()->rewind();
         }
 
         return $response;
