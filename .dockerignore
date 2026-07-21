@@ -1,0 +1,7 @@
+vendor/
+.git/
+.phpunit.cache
+node_modules/
+.DS_Store
+.env
+database/database.sqlite
