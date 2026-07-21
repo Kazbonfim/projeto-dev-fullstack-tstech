@@ -17,8 +17,10 @@ RUN composer install --no-interaction --prefer-dist
 
 # Copiando arquivos
 COPY . .
+RUN chmod +x /var/www/html/docker-entrypoint.sh
 
 # Porta padrão para visualizar o projeto
 EXPOSE 8080
 
+ENTRYPOINT ["/var/www/html/docker-entrypoint.sh"]
 CMD ["php", "-S", "0.0.0.0:8080", "-t", "public"]
